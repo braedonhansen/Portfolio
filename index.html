@@ -87,13 +87,8 @@
     }
 
     .grid.featured {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px 24px;
-    }
-
-    @media (max-width: 860px) {
-      .grid.featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid.featured .project:last-child { grid-column: 1 / -1; }
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 32px;
     }
 
     .project {
@@ -197,11 +192,13 @@
         <h3>Open Cell-Layout Gym</h3>
         <p>Training a small LLM to lay out standard cells that pass DRC and LVS on SkyWater's open 130&nbsp;nm process. A step-by-step placement policy on a 0.5B language model, trained only on cells with up to 5 inputs and 9 transistors per side, places every 10-input cell it was tested on and lays out cells with 12 transistors per side, graded by a checker built from scratch.</p>
       </a>
+      <!-- Hidden: no longer relevant; page still exists at harness.html
       <a class="project" href="harness.html">
         <div class="thumb"><img src="img/previews/harness.jpg" alt="Illustration: the model drafts documents into a review queue, and only a person's approval saves them" width="960" height="600" loading="lazy"></div>
         <h3>Agent Harness</h3>
         <p>An LLM that reads financial and legal documents and drafts what comes out of them, with 22 tools from capital calls to deposition digests. It can't open a file without asking or save anything until a person approves. Every tool was tested end to end against the live model.</p>
       </a>
+      -->
     </div>
   </section>
 
