@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flip Phone Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf8;
+      --ink: #1c1c1e;
+      --muted: #6b6b70;
+      --rule: #e7e4df;
+      --accent: #0a58ca;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Newsreader, Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { max-width: 660px; margin: 0 auto; padding: 40px 20px 96px; }
+
+    a { color: var(--accent); }
+
+    .back-home {
+      font: 500 0.9rem Inter, sans-serif;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back-home:hover { color: var(--ink); }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin: 40px 0 48px;
+    }
+
+    header svg { flex: none; width: 104px; height: auto; }
+
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2.2rem, 7vw, 3rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0 0 12px;
+    }
+
+    header p { margin: 0; }
+
+    h2 {
+      font-weight: 500;
+      font-size: 1.6rem;
+      line-height: 1.25;
+      margin: 56px 0 0;
+    }
+
+    /* One <article> per update, newest first */
+    article { padding: 28px 0; border-bottom: 1px solid var(--rule); }
+    article:last-of-type { border-bottom: 0; }
+    article h3 { font-weight: 500; font-size: 1.35rem; line-height: 1.3; margin: 2px 0 10px; }
+    article p { margin: 0 0 14px; }
+    time { font: 0.85rem Inter, sans-serif; color: var(--muted); }
+
+    img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+    figure { margin: 20px 0; }
+    figcaption { font: 0.85rem/1.5 Inter, sans-serif; color: var(--muted); margin-top: 8px; }
+
+    /* Unwritten text. Delete this rule once no class="todo" is left. */
+    .todo { background: #fff1b8; }
+
+    @media (max-width: 480px) {
+      header { gap: 20px; }
+      header svg { width: 76px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <a class="back-home" href="index.html">← Back to home</a>
+
+  <header>
+    <svg viewBox="0 0 104 200" role="img" aria-label="Drawing of an open flip phone">
+      <rect x="6" y="4" width="92" height="94" rx="14" fill="#33404f"/>
+      <rect x="18" y="20" width="68" height="60" rx="4" fill="#cfe0c3"/>
+      <rect x="26" y="30" width="36" height="6" rx="3" fill="#33404f"/>
+      <rect x="26" y="42" width="48" height="6" rx="3" fill="#33404f"/>
+      <rect x="26" y="54" width="22" height="6" rx="3" fill="#33404f"/>
+      <rect x="16" y="96" width="72" height="8" rx="4" fill="#1f2833"/>
+      <rect x="6" y="102" width="92" height="94" rx="14" fill="#33404f"/>
+      <circle cx="52" cy="123" r="11" fill="none" stroke="#cfe0c3" stroke-width="4"/>
+      <g fill="#e9e5dc">
+        <rect x="18" y="143" width="20" height="9" rx="4"/><rect x="42" y="143" width="20" height="9" rx="4"/><rect x="66" y="143" width="20" height="9" rx="4"/>
+        <rect x="18" y="157" width="20" height="9" rx="4"/><rect x="42" y="157" width="20" height="9" rx="4"/><rect x="66" y="157" width="20" height="9" rx="4"/>
+        <rect x="18" y="171" width="20" height="9" rx="4"/><rect x="42" y="171" width="20" height="9" rx="4"/><rect x="66" y="171" width="20" height="9" rx="4"/>
+      </g>
+    </svg>
+    <div>
+      <h1>Flip Phone Agent</h1>
+      <p class="todo">[One or two sentences: what it is, the way you'd tell a friend.]</p>
+    </div>
+  </header>
+
+  <p class="todo">[Why you wanted this. Are you using a flip phone yourself? What do you miss, or not miss?]</p>
+  <p class="todo">[How it works: what you do on the phone, and what happens on the other end.]</p>
+
+  <h2>Updates</h2>
+
+  <!--
+    NEW UPDATE: copy this block, paste it right below this comment, and fill it in.
+    Newest goes on top. The figure is optional.
+
+  <article>
+    <time datetime="2027-01-15">January 15, 2027</time>
+    <h3>Title</h3>
+    <p>What happened.</p>
+    <figure>
+      <img src="img/flip-phone/photo.jpg" alt="Describe the photo">
+      <figcaption>Caption</figcaption>
+    </figure>
+  </article>
+  -->
+
+  <article>
+    <time class="todo">[Date]</time>
+    <h3 class="todo">[First update title]</h3>
+    <p class="todo">[Where it stands today: what works, what doesn't, what's next.]</p>
+  </article>
+</div>
+
+</body>
+</html>
