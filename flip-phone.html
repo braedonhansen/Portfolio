@@ -59,6 +59,10 @@
 
     header p { margin: 0; }
 
+    .page > p, ul { margin: 14px 0; }
+    ul { padding-left: 1.2em; }
+    li { margin-bottom: 6px; }
+
     h2 {
       font-weight: 500;
       font-size: 1.6rem;
@@ -109,12 +113,31 @@
     </svg>
     <div>
       <h1>Flip Phone Agent</h1>
-      <p class="todo">[One or two sentences: what it is, the way you'd tell a friend.]</p>
+      <p>I call my own AI assistant, tell it what I need, and hang up. My Mac does the work and texts me the answer.</p>
     </div>
   </header>
 
-  <p class="todo">[Why you wanted this. Are you using a flip phone yourself? What do you miss, or not miss?]</p>
-  <p class="todo">[How it works: what you do on the phone, and what happens on the other end.]</p>
+  <p class="todo">[Braedon: why you wanted this, and where the flip phone comes in.]</p>
+  <h2>What happens when I call</h2>
+  <p>The phone rings for a few seconds while my Mac loads a small, quick AI model. That's the one I talk to. When I hang up, I get a text that says “Queued,” so I know it heard me. Then the Mac swaps in a bigger model that's better at getting things done, and that one does the job and texts me the result. The five jobs I've timed so far took between 75 and 130 seconds.</p>
+  <p>The two models take turns because my Mac has 32 GB of memory and they don't both fit. If I call while it's in the middle of a job, it just writes down what I say and adds it to the list.</p>
+
+  <h2>Keeping it mine</h2>
+  <p>The speech recognition, the AI models and the voice all run on my Mac. I turned down cloud speech recognition because that company would have heard every call. The call still has to reach my Mac somehow, so Twilio handles the phone line and ngrok handles the connection to the Mac.</p>
+  <p>It only picks up for my number, and faking my caller ID isn't enough to get in. Calls are only on while the Hermes app, where the assistant lives, is open on my Mac, or when I turn them on myself.</p>
+  <p>I'm also adding a way to hand harder jobs to Claude, which does run in the cloud. That only happens if I ask for Claude by name.</p>
+
+  <h2>What's left</h2>
+  <p>Calling, queuing jobs and getting texts back all work on real calls. These don't yet, or I haven't tried them:</p>
+  <ul>
+    <li>Letting it control apps on my Mac, with it asking me before every action. It's installed but needs permissions.</li>
+    <li>Handing a real job to Claude. So far I've only tested that with made-up calls.</li>
+    <li>Asking for a contact's details on a real call.</li>
+    <li>Checking that calls still work after the Mac restarts.</li>
+    <li>Deciding how it should check with me before texting someone else.</li>
+    <li>Getting it to start talking sooner.</li>
+  </ul>
+  <p>Claude Code wrote the code. The goals, privacy rules and design choices are mine.</p>
 
   <h2>Updates</h2>
 
@@ -134,9 +157,21 @@
   -->
 
   <article>
-    <time class="todo">[Date]</time>
-    <h3 class="todo">[First update title]</h3>
-    <p class="todo">[Where it stands today: what works, what doesn't, what's next.]</p>
+    <time datetime="2026-12-24">December 24, 2026</time>
+    <h3>It can tell when I'm asking for Claude</h3>
+    <p>I can now ask for Claude by name on a call and have the job passed along. The catch is that speech recognition sometimes hears “Claude” as “cloud.” So a job only goes to Claude if my own words mention it and the model agrees that's what I meant. I tried seven made-up calls and it sorted all seven correctly. It still needs an API key before it can do this for real.</p>
+  </article>
+
+  <article>
+    <time datetime="2026-12-23">December 23, 2026</time>
+    <h3>Calls turn on with the app</h3>
+    <p>Opening the Hermes app now turns calls on, and quitting it turns them off. It can look up my contacts too, though I haven't tried that on a call yet. Two more real calls finished their jobs. On one call that day, the “Queued” text showed up 4 seconds after I hung up.</p>
+  </article>
+
+  <article>
+    <time datetime="2026-12-21">December 21, 2026</time>
+    <h3>The first call that worked</h3>
+    <p>I dropped the idea of cloud speech recognition and built a version that runs on my Mac, with the two models taking turns. Then I got the first full call: I asked, it did the job, and the text came back. I also locked it to my number and added the “Queued” text.</p>
   </article>
 </div>
 
