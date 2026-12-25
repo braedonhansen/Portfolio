@@ -81,9 +81,6 @@
     figure { margin: 20px 0; }
     figcaption { font: 0.85rem/1.5 Inter, sans-serif; color: var(--muted); margin-top: 8px; }
 
-    /* Unwritten text. Delete this rule once no class="todo" is left. */
-    .todo { background: #fff1b8; }
-
     @media (max-width: 480px) {
       header { gap: 20px; }
       header svg { width: 76px; }
@@ -117,7 +114,12 @@
     </div>
   </header>
 
-  <p class="todo">[Braedon: why you wanted this, and where the flip phone comes in.]</p>
+  <p>This is a project that I'm really excited about. For a long time I've wanted to take a flip phone out in the world and forget about my smartphone and all the distractions that come with it. I've tried it, and it just never felt practical, because I was so disconnected from all of the things that are still important to be getting as someone with any amount of responsibility. So I'm really excited about this, because it has the potential to be the best of both worlds: I can manage the things that are important without having the distractions of a smartphone.</p>
+  <p>Essentially, it's a locally run personal agent on my Mac that can call over the internet, using a phone number I've reserved for it, and text me using my laptop. So if I give my personal agent enough information and the right tools, it can have access to everything that I normally do on my phone. It can tell me or forward me important information related to the things I'm managing and then, if necessary, relay information back down the chain.</p>
+  <p>For example, if the agent messages me that I have an important email, I can call and draft a reply and have it sent back, or I can have that email texted to my phone and manage it that way. Or if I need to call somebody and their number is only in my contacts on my laptop, I can ask for it and have it sent right to me.</p>
+  <p>Eventually, I'd really love to have a full integration with Claude Code, so that I can set up tasks, leave the house, and have my agent call me with questions or concerns. I can confirm or select routes and steer the project without needing an iPhone anymore. Very likely the ultimate iteration of this is on a private server, so that it can run faster, with better voice models and better AI and all of those things. But for a cheap proof of concept, this is more than enough.</p>
+  <p>I've decided to name the agent that I talk to on the phone Agent Smith. Which is actually a pretty poor callback to <em>The Matrix</em>, because in <em>The Matrix</em> you usually use an old phone to get away from Agent Smith, not reach out to him. But I think it's kind of fun anyway. Maybe I'll name it Morpheus instead. Ooh, or Trinity. I think we'll stick with Agent Smith.</p>
+  <p>Anyways, I just bought myself a flip phone, so I actually have everything that I need now to do it. I just need to connect it up and find the right mix of models that makes it good enough and fast enough to be usable. That is the challenge, but I think it will be fine.</p>
   <h2>What happens when I call</h2>
   <p>The phone rings for a few seconds while my Mac loads a small, quick AI model. That's the one I talk to. When I hang up, I get a text that says “Queued,” so I know it heard me. Then the Mac swaps in a bigger model that's better at getting things done, and that one does the job and texts me the result. The five jobs I've timed so far took between 75 and 130 seconds.</p>
   <p>The two models take turns because my Mac has 32 GB of memory and they don't both fit. If I call while it's in the middle of a job, it just writes down what I say and adds it to the list.</p>
