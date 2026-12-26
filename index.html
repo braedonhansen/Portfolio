@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Braedon Hansen – Portfolio</title>
+  <title>Braedon Hansen – Hardware Systems for ML</title>
+  <meta name="description" content="Braedon Hansen, Master's student at USC studying hardware systems for machine learning. Projects in AI accelerators, chip layout and embedded systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Braedon Hansen – Hardware Systems for ML">
+  <meta property="og:description" content="Braedon Hansen, Master's student at USC studying hardware systems for machine learning. Projects in AI accelerators, chip layout and embedded systems.">
+  <meta property="og:url" content="https://braedonhansen.github.io/Portfolio/">
+  <meta property="og:image" content="https://braedonhansen.github.io/Portfolio/img/previews/gemmini.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -46,11 +53,30 @@
       margin: 0 0 14px;
     }
 
-    .intro {
-      max-width: 34rem;
+    .role {
       color: var(--muted);
       font-size: 1.05rem;
       margin: 0 0 20px;
+    }
+
+    .abstract {
+      max-width: 44rem;
+      margin: 36px 0 0;
+      padding-left: 20px;
+      border-left: 2px solid var(--rule);
+    }
+
+    .abstract h2 {
+      margin: 0 0 8px;
+      padding: 0;
+      border: 0;
+    }
+
+    .abstract p {
+      margin: 0;
+      font-family: Newsreader, Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.55;
     }
 
     .links { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -80,15 +106,34 @@
       border-bottom: 1px solid var(--rule);
     }
 
-    .grid {
+    .grid { display: grid; }
+
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 24px; }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
+    .grid.three h3 { font-size: 1.2rem; }
+    .grid.four h3 { font-size: 1.05rem; margin-top: 12px; }
+    .grid.four p { font-size: 0.85rem; }
+
+    .lead { display: grid; gap: 44px; }
+
+    .lead .project {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 32px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
     }
 
-    .grid.featured {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 32px;
+    .lead .project h3 { margin-top: 0; font-size: 1.6rem; }
+
+    .project .result {
+      color: var(--ink);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .project .tags {
+      margin-top: 12px;
+      font-size: 0.8rem;
     }
 
     .project {
@@ -158,7 +203,9 @@
 
     @media (max-width: 640px) {
       .page { padding: 48px 16px 72px; }
-      .grid, .grid.featured { grid-template-columns: 1fr; gap: 36px; }
+      .grid.three, .lead .project { grid-template-columns: 1fr; }
+      .lead .project { gap: 16px; }
+      .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
       section { margin-top: 44px; }
     }
 
@@ -172,30 +219,50 @@
 <div class="page">
   <header>
     <h1>Braedon Hansen</h1>
-    <p class="intro">This is a website where I post some of the stuff I build, for school, for work, and for fun.</p>
+    <p class="role">Master's student at USC, studying hardware systems for machine learning</p>
     <nav class="links">
+      <!-- Add the PDF to the repo as resume.pdf, then uncomment:
+      <a href="resume.pdf">Resume</a>
+      -->
+      <a href="https://github.com/braedonhansen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/braedon-hansen-50088120a" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <a href="contact.html">Contact</a>
     </nav>
+    <div class="abstract">
+      <h2>Abstract</h2>
+      <p>I work on the hardware that runs machine learning models. My main project adds NVIDIA's 4-bit NVFP4 number format to Gemmini, Berkeley's open-source matrix accelerator. It matches its reference model bit for bit in simulation, and its multiply array uses the least energy of the five designs I compared. I also tested whether a small language model can lay out standard cells. It can, but a simple randomised placer does just as well. I've built embedded systems too, along with AI tools that run on my own machine and a few things out of wood.</p>
+    </div>
   </header>
 
   <section>
-    <h2>Favorites</h2>
-    <div class="grid featured">
+    <h2>Hardware &amp; AI</h2>
+    <div class="lead">
       <a class="project" href="gemmini-nvfp4.html">
         <div class="thumb"><img src="img/previews/gemmini.jpg" alt="Illustration: a 4-bit NVFP4 value and a systolic array computing exact integer sums" width="960" height="600" loading="lazy"></div>
-        <h3>NVFP4 for Gemmini</h3>
-        <p>Adding NVIDIA's 4-bit number format to an open-source matrix accelerator. NVFP4 matmuls run bit-exact in hardware and in the Spike model, and against four other designs its multiply array uses the least energy per operation.</p>
+        <div>
+          <h3>NVFP4 for Gemmini</h3>
+          <p class="result">1.4 pJ per multiply-add in the multiply array, the lowest of five designs</p>
+          <p>I added NVIDIA's 4-bit number format to an open-source AI accelerator by doing the 4-bit math as exact integers. Then I synthesized it and four other designs and measured the energy and accuracy of each on the same matrix multiply.</p>
+          <p class="tags">Chisel · Chipyard · Verilator · Cadence Genus and Joules · Python</p>
+        </div>
       </a>
       <a class="project" href="cell-layout-gym.html">
         <div class="thumb"><img src="img/previews/cellgym.jpg" alt="Illustration: a transistor schematic turned into a standard-cell layout with shared diffusion" width="960" height="600" loading="lazy"></div>
-        <h3>LayoutGen</h3>
-        <p>A side project exploring whether a small language model can lay out standard cells on SkyWater's open 130&nbsp;nm process. Its layouts pass DRC and LVS on all 1,309 audited cells, but a simple randomised placer with no model matches it.</p>
+        <div>
+          <h3>LayoutGen</h3>
+          <p class="result">All 1,309 audited cells pass DRC and LVS</p>
+          <p>Can a small language model lay out standard cells on SkyWater's open 130&nbsp;nm process? I built the environment, the checker and the training to find out. The model works, but a simple randomised placer with no model matches it.</p>
+          <p class="tags">Python · Qwen2.5-0.5B · GRPO · KLayout · Magic · Netgen</p>
+        </div>
       </a>
       <a class="project" href="flip-phone.html">
         <div class="thumb"><img src="img/previews/flipphone.jpg" alt="Illustration: a flip phone calling a laptop, which works through a list and texts back" width="960" height="600" loading="lazy"></div>
-        <h3>Flip Phone Agent</h3>
-        <p>I call my own AI assistant, tell it what I need, and hang up. My Mac does the work and texts me the answer, with the speech recognition, models and voice all running on the Mac.</p>
+        <div>
+          <h3>Flip Phone Agent</h3>
+          <p class="result">Working on real calls; timed jobs took 75 to 130 seconds</p>
+          <p>I call my own AI assistant from a flip phone, tell it what I need, and hang up. My Mac does the work and texts me the answer. The speech recognition, models and voice all run on the Mac.</p>
+          <p class="tags">Local LLMs · Speech recognition · Twilio · ngrok</p>
+        </div>
       </a>
       <!-- Hidden: no longer relevant; page still exists at harness.html
       <a class="project" href="harness.html">
@@ -204,22 +271,13 @@
         <p>An LLM that reads financial and legal documents and drafts what comes out of them, with 22 tools from capital calls to deposition digests. It can't open a file without asking or save anything until a person approves. Every tool was tested end to end against the live model.</p>
       </a>
       -->
-    </div>
-  </section>
-
-  <section>
-    <h2>More AI</h2>
-    <div class="grid">
-      <a class="project" href="doc-reader/index.html">
-        <div class="thumb"><img src="img/previews/docreader.jpg" alt="Illustration: a document with one paragraph highlighted as it is read aloud" width="960" height="600" loading="lazy"></div>
-        <h3>Document Reader</h3>
-        <p>Drop in a PDF, Word doc, Markdown or text file and it reads it out loud, highlighting each paragraph as it goes. The text-to-speech model runs entirely in your browser (no server, no API key), and you can save the whole thing as an audio file.</p>
-      </a>
+      <!-- Hidden until it is finished; page still exists at ama.html
       <a class="project" href="ama.html">
         <div class="thumb"><img src="img/previews/ama.jpg" alt="Illustration: the day's mistakes train a small adapter on a frozen model overnight, swapped in only if it scores better" width="960" height="600" loading="lazy"></div>
         <h3>Autonomous Memory Adaptation</h3>
         <p>A concept (and rough prototype) for an assistant that retrains a small LoRA adapter overnight based on the day's mistakes. Still a work in progress.</p>
       </a>
+      -->
       <!-- Hidden while inactive; page still exists at basketball-recruiting-tracker.html
       <a class="project" href="basketball-recruiting-tracker.html">
         <h3>International Basketball Recruiting Tracker</h3>
@@ -230,62 +288,51 @@
   </section>
 
   <section>
-    <h2>Coursework</h2>
-    <div class="grid">
-      <a class="project" href="SeniorDesign.html">
-        <div class="thumb"><img src="img/previews/senior.jpg" alt="Illustration: an aquarium with an automatic feeder, light bar and sensor, connected through a Raspberry Pi and the cloud to a phone app" width="960" height="600" loading="lazy"></div>
-        <h3>EEC175 IoT Senior Design</h3>
-        <p>Our senior design project, a smart aquarium on a Raspberry Pi and AWS IoT.</p>
-      </a>
+    <h2>Other projects</h2>
+    <div class="grid three">
       <a class="project" href="https://braedonhansen.github.io/EEC172FinalProjectPage/" target="_blank" rel="noopener noreferrer">
         <div class="thumb"><img src="img/previews/eec172.jpg" alt="The 2D ultrasonic sonar scanner device on a desk" width="960" height="600" loading="lazy"></div>
-        <h3>EEC 172 Final Project <span class="ext">↗</span></h3>
-        <p>A short writeup and demo of my embedded systems final project.</p>
+        <h3>2D Sonar Scanner <span class="ext">↗</span></h3>
+        <p>A small scanner that maps a room with an ultrasonic sensor and an IMU, then sends the data to AWS. Built with a partner for EEC 172.</p>
+        <p class="tags">TI CC3200 · I²C · SPI · AWS IoT</p>
+      </a>
+      <a class="project" href="SeniorDesign.html">
+        <div class="thumb"><img src="img/previews/senior.jpg" alt="Illustration: an aquarium with an automatic feeder, light bar and sensor, connected through a Raspberry Pi and the cloud to a phone app" width="960" height="600" loading="lazy"></div>
+        <h3>Smart Aquarium</h3>
+        <p>A five-person senior design project. I led sensor selection and integration, and designed the feeder and enclosure.</p>
+        <p class="tags">Raspberry Pi · Sensors · AWS IoT</p>
+      </a>
+      <a class="project" href="doc-reader/index.html">
+        <div class="thumb"><img src="img/previews/docreader.jpg" alt="Illustration: a document with one paragraph highlighted as it is read aloud" width="960" height="600" loading="lazy"></div>
+        <h3>Document Reader</h3>
+        <p>Drop in a PDF, Word doc or text file and it reads it out loud. The text-to-speech model runs entirely in your browser.</p>
+        <p class="tags">JavaScript · WebAssembly</p>
       </a>
     </div>
   </section>
 
-  <!--
   <section>
-    <h2>Arduino</h2>
-    <p>I have a bunch of Arduino projects I will post on here at some point</p>
-  </section>
-  -->
-
-  <section>
-    <h2>Code &amp; Games</h2>
-    <div class="grid">
+    <h2>For fun</h2>
+    <div class="grid four">
       <a class="project" href="2048x4/index.html">
         <div class="thumb"><img src="img/previews/2048.jpg" alt="The 2048 x4 game board with layered tiles" width="960" height="600" loading="lazy"></div>
         <h3>2048 x4</h3>
-        <p>2048, but it's a 4×4×4 cube and you can slide tiles in six directions. Playable in the browser.</p>
+        <p>2048, but it's a 4×4×4 cube and you can slide tiles in six directions.</p>
       </a>
       <a class="project" href="Trainer.html">
         <div class="thumb"><img src="img/previews/trainer.jpg" alt="Illustration: a blackjack hand, hard 16 against a dealer 6, with Stand highlighted" width="960" height="600" loading="lazy"></div>
         <h3>Blackjack Trainer</h3>
-        <p>I had an app like this and didn’t want to pay for the customizable features, so I made my own.</p>
+        <p>I didn’t want to pay for the customizable features in an app, so I made my own.</p>
       </a>
-    </div>
-  </section>
-
-  <section>
-    <h2>Woodwork</h2>
-    <div class="grid">
       <a class="project" href="WoodworkingGallery.html">
         <div class="thumb"><img src="img/previews/woodwork.jpg" alt="Poplar and walnut keepsake box, open, with a wristwatch inside" width="960" height="600" loading="lazy"></div>
-        <h3>Photo Gallery</h3>
-        <p>A running gallery of the smaller woodworking projects I’ve built.</p>
+        <h3>Woodworking</h3>
+        <p>A running gallery of the smaller projects I’ve built.</p>
       </a>
-    </div>
-  </section>
-
-  <section>
-    <h2>Other</h2>
-    <div class="grid">
       <a class="project" href="bedframe.html">
         <div class="thumb"><img src="img/previews/bedframe.jpg" alt="Illustration: a bed frame built from mismatched scrap boards" width="960" height="600" loading="lazy"></div>
         <h3>Scrapwood Bedframe</h3>
-        <p>I rebuilt my bed with scrap wood from around the house instead of buying a new frame.</p>
+        <p>I rebuilt my bed with scrap wood instead of buying a new frame.</p>
       </a>
     </div>
   </section>

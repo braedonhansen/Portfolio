@@ -71,6 +71,20 @@
       margin: 0 0 4px;
     }
 
+    .abstract {
+      margin: 20px 0;
+      padding: 4px 0 4px 20px;
+      border-left: 3px solid #d0d7de;
+    }
+    .abstract .abstract-label {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #57606a;
+    }
+    .abstract .lede { margin: 0; }
     .lede {
       font-size: 1.05rem;
       color: #24292f;
@@ -263,7 +277,10 @@
 
   <h1>LayoutGen</h1>
   <p class="doc-meta">Side project &middot; started October 26, 2026 &middot; environment: CellGym &middot; <a href="https://github.com/braedonhansen/LayoutGen" target="_blank" rel="noopener noreferrer">code on GitHub ↗</a></p>
-  <p class="lede">Can a small language model learn to lay out standard cells? This is a side project exploring chip-design automation. I built a small environment (CellGym) that turns a transistor netlist into a standard-cell layout on SkyWater's open 130&nbsp;nm process (SKY130) and checks it against the real design rules, then used it to study how a language model learns the placement step. NVIDIA has done learned cell layout (NVCell) on closed industrial nodes with closed tools. The environment covers every small static-CMOS cell in scope (323 of them), a plan language the model writes, a renderer that turns plans into GDS, classical baselines, and a fast checker audited against the real sign-off tools. On top of that, two kinds of model. A 31.8M-parameter model trained on a laptop GPU writes a whole plan at once; with reinforcement learning it grew from 5-input cells to 8, but stopped dead at 10 transistors per side. A 0.5B-parameter pretrained language model, used as a step-by-step placement policy, generalizes much further: trained only on cells with up to 5 inputs and 9 transistors per side, it places every 9- and 10-input cell it was tested on, and its layouts now pass full verification on all 1,309 audited cells. Then I compared it against a simple randomised placer with no model, and the placer matched it.</p>
+  <div class="abstract">
+    <p class="abstract-label">Abstract</p>
+    <p class="lede">Can a small language model learn to lay out standard cells? I built an environment (CellGym) that turns a transistor netlist into a layout on SkyWater's open 130&nbsp;nm process and checks it against the real design rules. Then I trained a 0.5B-parameter language model to place transistors one step at a time. It only trained on cells with up to 5 inputs, but it places every 9- and 10-input cell it was tested on, and its layouts pass full verification on all 1,309 audited cells. Then I compared it with a simple randomised placer that uses no model, and the placer matched it. The model learned the task, but the task didn't need a model.</p>
+  </div>
 
   <ul class="pills">
     <li><strong>Status:</strong> model works, but a randomised placer matches it; now looking at predicting routed area and routability</li>
@@ -363,6 +380,7 @@
   </figure>
 
   <h2 id="background">Background</h2>
+  <p>NVIDIA has done learned cell layout (NVCell) on closed industrial nodes with closed tools. This project does it in the open, on SKY130. The environment covers every small static-CMOS cell in scope (323 of them), with a plan language the model writes, a renderer that turns plans into GDS, classical baselines, and a fast checker audited against the real sign-off tools. I trained two kinds of model on it. The first, a 31.8M-parameter model trained on a laptop GPU, writes a whole plan at once; with reinforcement learning it grew from 5-input cells to 8, but stopped dead at 10 transistors per side. The second is the step-by-step model in the abstract, trained on cells with up to 9 transistors per side.</p>
   <p>A standard cell is one small logic gate (a NAND, an AND-OR-invert, a full adder) drawn as polygons on the chip's layers, with a fixed height so cells line up in rows. Every digital chip is built from a library of them. Drawing one well is a puzzle: order the transistors so neighbours can share diffusion (each break costs width), then wire everything up without breaking any of the process's spacing and width rules. The result has to pass two checks: <strong>DRC</strong> (the layout obeys every geometric rule) and <strong>LVS</strong> (the circuit extracted from the polygons is the same circuit as the netlist).</p>
   <p>This project only covers the classic case: single-row static CMOS combinational cells, one row of PMOS above one row of NMOS. No flip-flops, no multi-row cells, no analog, and no proprietary tools or data anywhere in it.</p>
 

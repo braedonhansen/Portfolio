@@ -71,6 +71,20 @@
       margin: 0 0 4px;
     }
 
+    .abstract {
+      margin: 20px 0;
+      padding: 4px 0 4px 20px;
+      border-left: 3px solid #d0d7de;
+    }
+    .abstract .abstract-label {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #57606a;
+    }
+    .abstract .lede { margin: 0; }
     .lede {
       font-size: 1.05rem;
       color: #24292f;
@@ -358,7 +372,10 @@
 
   <h1>NVFP4 for Gemmini</h1>
   <p class="doc-meta">Personal project &middot; started September 2026</p>
-  <p class="lede">Adding NVIDIA's 4-bit NVFP4 number format to Gemmini, Berkeley's open-source systolic-array accelerator. It builds on Berkeley's own microscaling (MX) version of Gemmini, which already does 4-bit floating-point matmuls with per-block scales. NVFP4 now runs in hardware: multi-tile matmuls with dot products up to 512 long match the reference model bit for bit in cycle-accurate simulation, and the Spike software model matches too. I then measured it against stock Gemmini (FP32 and INT8) and Berkeley's MXFP8 and MXFP4. Both comparisons are done. With clock gating on, NVFP4 has the cheapest multiply array of the five, and the whole accelerator lands within 11% of MXFP4's energy with slightly better accuracy.</p>
+  <div class="abstract">
+    <p class="abstract-label">Abstract</p>
+    <p class="lede">NVFP4 is NVIDIA's 4-bit number format for running large models with less memory. I added it to Gemmini, Berkeley's open-source systolic-array accelerator, building on Berkeley's own microscaling (MX) version. The main idea is to do the 4-bit math as exact integers. In cycle-accurate simulation it matches the reference model bit for bit on multi-tile matmuls with dot products up to 512 long, and the Spike software model matches too. I then compared it with stock Gemmini (FP32 and INT8) and Berkeley's MXFP8 and MXFP4. NVFP4 has the cheapest multiply array of the five, at 1.4 pJ per multiply-add. The whole accelerator uses 11% more energy than MXFP4, with slightly better accuracy, and INT8 is still the cheapest overall. The accumulator is where NVFP4 loses, so that is what I'm trimming next.</p>
+  </div>
 
   <ul class="pills">
     <li><strong>Status:</strong> verified in hardware, accuracy and energy measured; trimming the NVFP4 accumulator and requantizer next</li>
