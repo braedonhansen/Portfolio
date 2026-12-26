@@ -318,16 +318,16 @@
   </ul>
 
   <h2 id="scale">Would this hold at a larger scale?</h2>
-  <p>I don't know. Everything here was measured on single cells, so this section is a hypothesis, not a result. The random placer won because tries were nearly free. In large-scale integration, where the job is placing thousands to millions of cells instead of a few dozen transistors, that may stop being true.</p>
-  <p><strong>Why the idea might fit better there.</strong> Fully judging a placement of a large block means routing it and checking its timing, which can take minutes to hours instead of milliseconds. Saving a factor of four in attempts would then be worth something. There are also far more possible placements, so random sampling should find good ones less often. And the approach that worked here, small local decisions that look the same at any size, let the model handle cells larger than any it trained on.</p>
-  <p><strong>Why it might not.</strong></p>
+  <p>I think the concept would be much stronger with a proper execution at scale, and that a more mature version may be competitive on compute in a way this one isn't. That's an argument, not a result: everything here was measured on single cells.</p>
+  <p><strong>It comes down to what a try costs.</strong> The model has to spend compute to suggest a placement, and in return it saves about a factor of four in attempts. On a single cell an attempt takes milliseconds, so the model costs more than it saves. In large-scale integration, the job is placing thousands to millions of cells, and fully judging one placement means routing it and checking its timing, which can take minutes to hours. If the savings held up there, each attempt avoided would be worth far more than the compute it takes to run the model.</p>
+  <p><strong>There is some reason to think it could carry over.</strong> The approach that worked here was small local decisions that look the same at any size, and it let the model handle cells larger than any it trained on. Larger designs also have far more possible placements, so random sampling should find good ones less often.</p>
+  <p><strong>A more mature version would need to:</strong></p>
   <ul>
-    <li>Random sampling isn't the competition at that scale. Established placement tools are, and they already use cheap estimates such as wire length to avoid full routing on every try.</li>
-    <li>The model only sees the transistors left to place and a small local view of the layout. On a large block, wiring between distant parts matters much more.</li>
-    <li>I already saw a small version of that problem. Penalizing congestion in training did nothing, because it barely varied on the small cells the model learned from. Something that only matters at large scale may not be learnable from small examples.</li>
-    <li>I haven't measured whether the factor of four grows, shrinks or stays the same as the problem gets bigger.</li>
+    <li><strong>See more of the design.</strong> This model sees the transistors left to place and a small local view of the layout. On a large block, wiring between distant parts matters much more.</li>
+    <li><strong>Train on larger examples.</strong> Penalizing congestion in training did nothing here, because it barely varied on the small cells the model learned from. Some large-scale problems probably can't be learned from small ones.</li>
+    <li><strong>Beat real placement tools.</strong> They are the competition at that scale, not random sampling, and they already use cheap estimates such as wire length to avoid full routing on every try.</li>
   </ul>
-  <p>So CellGym doesn't prove the concept for larger designs. It suggests where to look: problems where each try is expensive and the same local decision repeats at every size. The first test would be to measure how the savings change with size, on a task where every try has to be fully routed before it can be scored.</p>
+  <p>More scale alone may not be enough: seven further variants of this model didn't close the gap on single cells, and I haven't measured whether the factor of four grows or shrinks with size. That would be the first thing to test, on a task where every try has to be fully routed, counting the total compute on both sides.</p>
 
   <h2 id="results">Results at a glance</h2>
   <p>Most of the project went into one question: can a model lay out cells <em>bigger than anything it was trained on</em>? Cell size has three axes: how many inputs the cell has, how many transistors sit in each row, and how deep the series stacks go. In both rounds the model learned only from cells with <strong>at most 5 inputs, 9 transistors per row and stacks of 4</strong>, and was then tested on larger cells it had never seen.</p>
