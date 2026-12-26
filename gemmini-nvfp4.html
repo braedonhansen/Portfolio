@@ -374,11 +374,11 @@
   <p class="doc-meta">Personal project &middot; started September 2026</p>
   <div class="abstract">
     <p class="abstract-label">Abstract</p>
-    <p class="lede">NVFP4 is NVIDIA's 4-bit number format for running large models with less memory. I added it to Gemmini, Berkeley's open-source systolic-array accelerator, building on Berkeley's own microscaling (MX) version. The main idea is to do the 4-bit math as exact integers. In cycle-accurate simulation it matches the reference model bit for bit on multi-tile matmuls with dot products up to 512 long, and the Spike software model matches too. I then compared it with stock Gemmini (FP32 and INT8) and Berkeley's MXFP8 and MXFP4. NVFP4 has the cheapest multiply array of the five, at 1.4 pJ per multiply-add. The whole accelerator uses 11% more energy than MXFP4, with slightly better accuracy, and INT8 is still the cheapest overall. The accumulator is where NVFP4 loses, so that is what I'm trimming next.</p>
+    <p class="lede">NVFP4 is NVIDIA's 4-bit number format for running large models with less memory. I added it to Gemmini, Berkeley's open-source systolic-array accelerator, building on Berkeley's own microscaling (MX) version. The main idea is to do the 4-bit math as exact integers. In cycle-accurate simulation it matches the reference model bit for bit on multi-tile matmuls with dot products up to 512 long, and the Spike software model matches too. I then compared it with stock Gemmini (FP32 and INT8) and Berkeley's MXFP8 and MXFP4. NVFP4 has the cheapest multiply array of the five, at 1.4 pJ per multiply-add. The whole accelerator uses 11% more energy than MXFP4, with slightly better accuracy, and INT8 is still the cheapest overall. The accumulator is where NVFP4 loses. The project is in its finishing touches now, and trimming the accumulator is still on the list.</p>
   </div>
 
   <ul class="pills">
-    <li><strong>Status:</strong> verified in hardware, accuracy and energy measured; trimming the NVFP4 accumulator and requantizer next</li>
+    <li><strong>Status:</strong> finishing touches; verified in hardware, accuracy and energy measured, with the accumulator and requantizer trim still to do</li>
     <li><strong>Energy flow:</strong> Cadence Genus + Joules, Nangate45 (FreePDK45), OpenRAM SRAMs</li>
     <li><strong>Hardware:</strong> Gemmini MX branch + MxGen (Chisel, Chipyard 1.14)</li>
     <li><strong>Reference model:</strong> Python + NumPy, 173 checks passing</li>
